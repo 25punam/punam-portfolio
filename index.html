@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Punam Gode | Python & Django Developer</title>
-  <meta name="description" content="Portfolio of Punam Gode — Python & Django Developer specializing in scalable backend systems, REST APIs, Celery, Redis, PostgreSQL, and AI/RAG integrations." />
+  <title>Punam Gode | Python Backend Developer</title>
+  <meta name="description" content="Portfolio of Punam Gode — Python Backend Developer with 10 months of internship experience specializing in FastAPI, Django, Flask, PostgreSQL, Celery, Redis, Docker, and AI systems (Pydantic AI, LangGraph, RAG, Knowledge Graphs)." />
   
   <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +34,7 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-subtle: #dbeafe;
+      --primary-border: #bfdbfe;
       --accent-terminal: #6366f1;
       --green: #10b981;
       --green-light: #d1fae5;
@@ -368,26 +369,82 @@
       margin-bottom: 28px;
     }
 
-    /* ── Hero Section (Home) ── */
+    /* ── Hero Section (Home - LinkedIn-style Profile Card) ── */
     .hero-card {
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 36px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 40px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-card::before {
-      content: '';
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 4 / 1;
+      min-height: 120px;
+      max-height: 220px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-body {
+      padding: 0 36px 34px 36px;
+    }
+
+    .hero-profile-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: -66px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-avatar-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: var(--bg-subtle);
+    }
+
+    .hero-avatar-status {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #2563eb, #6366f1);
+      bottom: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
     }
 
     .joiner-status-pill {
@@ -396,12 +453,12 @@
       gap: 8px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 6px;
     }
 
     .pulse-dot {
@@ -642,6 +699,84 @@
       border-color: var(--border-focus);
     }
 
+    .project-card.featured-project {
+      grid-column: 1 / -1;
+      border-color: #bfdbfe;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 120px);
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #047857;
+      background: var(--green-light);
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .project-highlights {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+
+    .project-highlights li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .project-highlights li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+    }
+
+    .project-highlights strong {
+      color: var(--text-main);
+    }
+
+    .arch-flow-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .arch-node {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .arch-arrow {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
     .project-header-row {
       display: flex;
       justify-content: space-between;
@@ -837,8 +972,19 @@
       .topbar {
         padding: 0 14px;
       }
-      .hero-card {
-        padding: 24px 18px;
+      .hero-banner {
+        aspect-ratio: auto;
+        height: 112px;
+      }
+      .hero-body {
+        padding: 0 18px 24px 18px;
+      }
+      .hero-profile-row {
+        margin-top: -48px;
+      }
+      .hero-avatar-wrap {
+        width: 96px;
+        height: 96px;
       }
       .timeline-card {
         padding: 20px 18px;
@@ -870,7 +1016,7 @@
         <div class="code-terminal-badge">&gt;_</div>
         <div class="brand-text-block">
           <span class="brand-name">Punam Gode</span>
-          <span class="brand-role">Python &amp; Django Developer</span>
+          <span class="brand-role">Python Backend Developer</span>
         </div>
       </a>
     </div>
@@ -928,7 +1074,7 @@
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
               Projects
-              <span class="side-badge">3</span>
+              <span class="side-badge">4</span>
             </a>
           </li>
           <li class="side-nav-item">
@@ -976,11 +1122,11 @@
         <ul class="capabilities-list">
           <li class="cap-item">
             <span class="cap-item-icon">⚙️</span>
-            <span>Django &amp; REST APIs</span>
+            <span>FastAPI, Django &amp; Flask APIs</span>
           </li>
           <li class="cap-item">
             <span class="cap-item-icon">⚡</span>
-            <span>Async Tasks (Celery/Redis)</span>
+            <span>Async Tasks (Celery / Redis)</span>
           </li>
           <li class="cap-item">
             <span class="cap-item-icon">🐘</span>
@@ -988,11 +1134,11 @@
           </li>
           <li class="cap-item">
             <span class="cap-item-icon">🤖</span>
-            <span>AI Agents &amp; RAG Systems</span>
+            <span>Pydantic AI, LangGraph &amp; RAG</span>
           </li>
           <li class="cap-item">
             <span class="cap-item-icon">🐳</span>
-            <span>Docker &amp; Containerization</span>
+            <span>Docker &amp; GitHub Actions CI/CD</span>
           </li>
         </ul>
       </div>
@@ -1004,21 +1150,37 @@
       <!-- ── SECTION 1: HOME / HERO ── -->
       <section id="home" class="content-section">
         <div class="hero-card">
-          <!-- Status pill without Nashik -->
-          <div class="joiner-status-pill">
-            <span class="pulse-dot"></span>
-            <span>Immediate Joiner • Pune / Remote</span>
+          <div class="hero-banner">
+            <img src="assets/linkedin_banner.jpg" alt="Python Backend Developer — Punam Gode LinkedIn Banner" onerror="this.style.display='none'" />
           </div>
 
-          <h1 class="hero-main-title">
-            Hi, I'm <span class="gradient-text">Punam Gode</span>
-          </h1>
+          <div class="hero-body">
+            <div class="hero-profile-row">
+              <div class="hero-avatar-wrap">
+                <img
+                  src="assets/profile.jpg"
+                  alt="Punam Gode profile picture"
+                  class="hero-avatar"
+                  onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/160460608?v=4';"
+                />
+                <span class="hero-avatar-status" title="Open to work — Immediate Joiner"></span>
+              </div>
 
-          <div class="hero-role-title">Python &amp; Django Developer</div>
+              <div class="joiner-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Immediate Joiner • Pune, Maharashtra</span>
+              </div>
+            </div>
 
-          <p class="hero-description">
-            Python and Django Developer with <strong>10 months of internship experience</strong> across two roles, specializing in scalable backend systems, RESTful APIs, and production-grade web applications. Proficient in <strong>PostgreSQL</strong>, asynchronous task processing with <strong>Celery and Redis</strong>, containerization with <strong>Docker</strong>, and conversational <strong>RAG and AI agent</strong> integrations.
-          </p>
+            <h1 class="hero-main-title">
+              Hi, I'm <span class="gradient-text">Punam Gode</span>
+            </h1>
+
+            <div class="hero-role-title">Python Backend Developer</div>
+
+            <p class="hero-description">
+              Python Backend Developer with <strong>10 months of internship experience</strong>, specializing in scalable <strong>RESTful APIs</strong> and production web applications. Proficient in <strong>FastAPI</strong>, <strong>Django</strong>, <strong>Flask</strong>, <strong>PostgreSQL</strong>, <strong>Celery</strong>, <strong>Redis</strong>, <strong>Docker</strong>, and AI systems (<strong>Pydantic AI</strong>, <strong>LangGraph</strong>, <strong>RAG</strong>, <strong>Knowledge Graphs</strong>).
+            </p>
 
           <div class="hero-cta-group">
             <a href="https://drive.google.com/file/d/1ZmmeQjz_6A5e92t9soctPeVhoBOHEkFL/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero-primary">
@@ -1064,6 +1226,7 @@
               +91 7559330757
             </a>
           </div>
+          </div>
         </div>
       </section>
 
@@ -1080,31 +1243,31 @@
               <div class="job-title-wrap">
                 Python Developer Intern <span class="job-company-tag">@ Aivista Technologies Pvt. Ltd.</span>
               </div>
-              <span class="timeline-period-pill">August 2026 – Present</span>
+              <span class="timeline-period-pill">August 2026 – November 2026 (4 months)</span>
             </div>
             <div class="timeline-location">Pune, Maharashtra</div>
 
             <!-- Highlight Box like Reference -->
             <div class="experience-highlight-box">
-              Building intelligent backend services, Google OAuth authentication from scratch, transactional SMTP notification systems, and conversational RAG architectures integrated with Knowledge Graphs.
+              Built OAuth 2.0 authentication, transactional SMTP/SMS notifications, FastAPI + LangGraph human-in-the-loop agents, and RAG + Knowledge Graph workflows backed by Flask, PostgreSQL, ArangoDB, and React.js.
             </div>
 
             <div class="timeline-label">Key Responsibilities &amp; Deliverables:</div>
             <ul class="timeline-bullet-list">
               <li>
-                <strong><a href="https://edujunction.co.in/" target="_blank" rel="noopener noreferrer">Edujunction</a>:</strong> Developed <strong>Sign in with Google (Google OAuth 2.0)</strong> from scratch and engineered key frontend interfaces including the responsive <strong>landing page</strong> and <strong>admin panel</strong> as part of a full-stack Django team.
+                <strong><a href="https://edujunction.co.in/" target="_blank" rel="noopener noreferrer">Edujunction</a></strong> (adaptive learning &amp; assessment platform): Built <strong>&ldquo;Sign in with Google&rdquo; (OAuth 2.0)</strong> from scratch and developed the <strong>React.js</strong> landing page and admin panel within a full-stack <strong>Flask</strong> team.
               </li>
               <li>
-                <strong>Notifications Workflow:</strong> Architected automated <strong>Email &amp; SMS notification</strong> pipelines via <strong>SMTP</strong> and third-party SMS APIs, delivering transactional triggers and asynchronous user communication.
+                <strong>Edujunction Notifications:</strong> Implemented automated <strong>email and SMS notifications</strong> via <strong>SMTP</strong> and SMS APIs for transactional user alerts.
               </li>
               <li>
-                <strong>Working Capital Agent:</strong> Developed a context-aware <strong>Retrieval-Augmented Generation (RAG)</strong> conversational chatbot, delivering intelligent information retrieval and natural language question answering.
+                <strong>Working Capital Optimization Agent:</strong> Engineered a <strong>FastAPI</strong> and <strong>LangGraph</strong> agent that analyzes receivables, payables, and inventory from sales data, with <strong>human-in-the-loop approval</strong> for material actions.
               </li>
               <li>
-                <strong>DAgent Application:</strong> Engineered an <strong>AI-powered agent</strong> utilizing <strong>RAG</strong>, <strong>ArangoDB</strong>, and <strong>Knowledge Graph (KGraph)</strong> technologies for multi-source knowledge integration and relational entity traversal.
+                <strong>Backend &amp; AI Integration:</strong> Designed <strong>RESTful APIs</strong> using <strong>Flask</strong> and <strong>PostgreSQL</strong>, built <strong>React.js</strong> components, and applied <strong>RAG</strong>, <strong>ArangoDB</strong>, and <strong>knowledge graphs</strong> for context-aware retrieval from structured data.
               </li>
               <li>
-                <strong>Backend &amp; API Development:</strong> Designed, implemented, and benchmarked <strong>RESTful APIs</strong> using <strong>Flask</strong> and <strong>PostgreSQL</strong>; built interactive <strong>React.js</strong> frontend components and optimized database schemas.
+                <strong>LLM Workflow Automation:</strong> Integrated <strong>LLM APIs</strong> with structured database lookups to automate context extraction and deliver accurate, <strong>natural language responses</strong> to complex queries.
               </li>
             </ul>
           </div>
@@ -1115,28 +1278,28 @@
               <div class="job-title-wrap">
                 Python Developer Intern <span class="job-company-tag">@ Aplus Topper</span>
               </div>
-              <span class="timeline-period-pill">June 2025 – November 2025</span>
+              <span class="timeline-period-pill">June 2025 – November 2025 (6 months)</span>
             </div>
             <div class="timeline-location">Pune, Maharashtra</div>
 
             <!-- Highlight Box like Reference -->
             <div class="experience-highlight-box">
-              Engineered high-speed automated algorithmic trading platform for NIFTY options with real-time REST API market data pipelines and live risk monitoring dashboards.
+              Engineered a real-time NIFTY options algorithmic trading platform in Python &amp; Django with Flattrade REST API market data feeds, SuperTrend/ATR strategy automation, and live MTM monitoring.
             </div>
 
             <div class="timeline-label">Key Responsibilities &amp; Deliverables:</div>
             <ul class="timeline-bullet-list">
               <li>
-                <strong>Automated Trading Engine:</strong> Engineered a low-latency <strong>NIFTY options algorithmic trading system</strong> using <strong>Python</strong> and <strong>Django</strong>, replacing manual execution with automated order routing.
+                <strong>Automated Trading System:</strong> Engineered a real-time <strong>NIFTY options</strong> trading platform using <strong>Python</strong> and <strong>Django</strong>, replacing manual trading operations with a fully automated, high-speed execution engine.
               </li>
               <li>
-                <strong>Flattrade API Integration &amp; Fault Tolerance:</strong> Integrated <strong>Flattrade REST API</strong> to ingest live <strong>OHLC</strong> tick data; implemented exponential backoff, circuit breaking, and resilient <strong>retry logic</strong> to ensure unbroken execution during market volatility.
+                <strong>API Integration &amp; Reliability:</strong> Integrated the <strong>Flattrade REST API</strong> to fetch live <strong>OHLC</strong> market data; implemented robust <strong>error handling</strong> and <strong>retry logic</strong> ensuring uninterrupted <strong>order execution</strong> during peak market volatility.
               </li>
               <li>
-                <strong>Quantitative Strategy Automation:</strong> Developed automated signal generation layer based on <strong>SuperTrend</strong>, calculating real-time <strong>ATR</strong> volatility indicators to adjust dynamic trailing stop-loss bands without human bias.
+                <strong>Strategy Automation:</strong> Built a <strong>SuperTrend-based</strong> signal generation layer computing real-time <strong>ATR</strong> metrics for dynamic trailing stop-loss bands, eliminating emotional bias from trading decisions.
               </li>
               <li>
-                <strong>Real-Time Monitoring Dashboard:</strong> Designed an interactive web dashboard to visualize real-time <strong>MTM</strong> (Mark-to-Market) P&amp;L metrics, live candle charts, and emergency manual kill switches.
+                <strong>Monitoring Dashboard:</strong> Designed a real-time web dashboard to track critical <strong>MTM</strong> parameters and candle data, with automated trade control toggles to minimize manual intervention.
               </li>
             </ul>
           </div>
@@ -1150,6 +1313,74 @@
         <p class="section-subtext">Production-grade web backends, async message queues, and AI-powered conversational tools.</p>
 
         <div class="projects-grid">
+          <!-- AI Customer Support (Featured) -->
+          <div class="project-card featured-project">
+            <div>
+              <div class="project-header-row">
+                <h3 class="project-card-title">AI Customer Support (ai-customer-support)</h3>
+                <span class="featured-badge">Featured • Live Deployment</span>
+              </div>
+              <p class="project-card-desc">
+                Automated email customer support system for <strong>Harbor &amp; Pine</strong> (an Amazon home and outdoor storefront). Polls a <strong>Gmail</strong> inbox via <strong>OAuth 2.0</strong>, triages and drafts grounded replies using a two-stage <strong>Pydantic AI</strong> pipeline powered by <strong>Google Gemini</strong> and a <strong>PostgreSQL (Supabase)</strong> knowledge base, enforces deterministic Python business and escalation rules, and provides a <strong>React + FastAPI</strong> operations dashboard.
+              </p>
+
+              <div class="arch-flow-bar" aria-label="AI Customer Support Architecture">
+                <span class="arch-node">Gmail Inbox</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Poller &amp; Guards</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">PostgreSQL (Supabase)</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">1. Classifier</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">2. Support Agent + KB Tools</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">3. Python Rules</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Reply / Escalate / Ignore</span>
+              </div>
+
+              <ul class="project-highlights">
+                <li>
+                  <strong>Gmail Polling &amp; Guards:</strong> Polls <code>in:inbox -label:ai-processed</code> (up to <code>MAX_ATTEMPTS = 3</code>) and skips self-sent, <code>noreply@</code>, <code>List-Unsubscribe</code>, promotions, and <code>Auto-Submitted</code>/<code>Precedence</code> bulk mail (<code>app/guards.py</code>).
+                </li>
+                <li>
+                  <strong>Two-Stage AI &amp; Rules Engine:</strong> Classifier triages categories (paddle-boards, shelving, returns-and-warranty, shipping, other) &amp; language; Support Agent queries KB tools (<code>list_sections</code>, <code>get_section</code>); Python rules (<code>app/ai/decide.py</code>, <code>app/ai/rules.py</code>) handle deterministic product resolutions or escalate attachments, action promises, and low KB coverage with <code>needs-human</code>.
+                </li>
+                <li>
+                  <strong>Operations Dashboard:</strong> HTTP Basic Auth–protected <strong>React + Vite + TypeScript + Tailwind CSS</strong> UI served by <strong>FastAPI</strong> with Events, Tickets (full thread history), manual inbox poll triggers, and live Knowledge Base editing.
+                </li>
+                <li>
+                  <strong>Testing, Evals &amp; CI/CD:</strong> 42-test <strong>Pytest</strong> suite and <strong>pydantic-evals</strong> golden dataset gate with <strong>GitHub Actions</strong> (<code>ruff</code>, ESLint, <code>tsc</code>, multi-stage Docker &amp; Compose, <code>/health</code> smoke tests, <strong>GHCR</strong> publishing, <strong>Render</strong> deploy hook, and Dependabot).
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-tag-wrap">
+                <span class="tech-pill">FastAPI</span>
+                <span class="tech-pill">Pydantic AI</span>
+                <span class="tech-pill">Google Gemini</span>
+                <span class="tech-pill">PostgreSQL (Supabase)</span>
+                <span class="tech-pill">React + TypeScript</span>
+                <span class="tech-pill">Tailwind CSS</span>
+                <span class="tech-pill">Gmail API</span>
+                <span class="tech-pill">Docker</span>
+                <span class="tech-pill">GitHub Actions</span>
+              </div>
+              <div class="project-actions-row">
+                <a href="https://ai-customer-support-7r7r.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  Live Deployment ↗
+                </a>
+                <a href="https://github.com/25punam/ai-customer-support" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
           <!-- Movie Search API -->
           <div class="project-card">
             <div>
@@ -1157,7 +1388,7 @@
                 <h3 class="project-card-title">Movie Search API</h3>
               </div>
               <p class="project-card-desc">
-                High-performance movie discovery backend built on <strong>Django REST Framework</strong> handling <strong>300,000+ movie records</strong>. Leveraged <strong>PostgreSQL indexing</strong> for sub-second queries, custom pagination, and scheduled background data ingestion using <strong>Celery &amp; Redis</strong> in Docker Compose.
+                High-performance movie discovery backend built using <strong>Django REST Framework</strong>, handling <strong>300,000+ movie records</strong> with <strong>database indexing</strong> for sub-second response times, scheduled async ingestion via <strong>Celery, Celery Beat &amp; Redis</strong>, multi-parameter filtering, custom pagination, and <strong>Docker Compose</strong> containerization.
               </p>
             </div>
             <div>
@@ -1170,11 +1401,11 @@
                 <span class="tech-pill">Docker</span>
               </div>
               <div class="project-actions-row">
-                <a href="https://github.com/Movie-API.git" target="_blank" rel="noopener noreferrer" class="btn-project">
+                <a href="https://github.com/25punam/Movie-API" target="_blank" rel="noopener noreferrer" class="btn-project">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                   </svg>
-                  Source Code
+                  GitHub
                 </a>
               </div>
             </div>
@@ -1187,21 +1418,22 @@
                 <h3 class="project-card-title">E-Commerce Platform</h3>
               </div>
               <p class="project-card-desc">
-                Full-stack e-commerce web application with <strong>Django ORM</strong> featuring catalog browsing, cart operations, customer checkout flow, and complete order management. Integrated <strong>Razorpay payment gateway</strong> with signature verification and automated confirmation alerts.
+                Modular e-commerce platform built with <strong>Django ORM</strong> featuring cart management, checkout flow, and order tracking. Integrated <strong>Razorpay</strong> for secure online payments with webhook-based order verification and confirmations.
               </p>
             </div>
             <div>
               <div class="project-tag-wrap">
                 <span class="tech-pill">Django</span>
                 <span class="tech-pill">Razorpay</span>
+                <span class="tech-pill">HTML</span>
+                <span class="tech-pill">CSS</span>
                 <span class="tech-pill">Bootstrap</span>
-                <span class="tech-pill">HTML5/CSS3</span>
               </div>
               <div class="project-actions-row">
                 <a href="https://ecommerce-cxm8.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project">
                   Live Demo ↗
                 </a>
-                <a href="https://github.com/ecommerce.git" target="_blank" rel="noopener noreferrer" class="btn-project">
+                <a href="https://github.com/25punam/ecommerce" target="_blank" rel="noopener noreferrer" class="btn-project">
                   GitHub
                 </a>
               </div>
@@ -1249,10 +1481,12 @@
             </div>
             <div class="skill-badge-cloud">
               <span class="skill-badge">Python</span>
+              <span class="skill-badge">FastAPI</span>
               <span class="skill-badge">Django</span>
-              <span class="skill-badge">Django REST Framework (DRF)</span>
+              <span class="skill-badge">DRF</span>
               <span class="skill-badge">Flask</span>
               <span class="skill-badge">React.js</span>
+              <span class="skill-badge">TypeScript</span>
               <span class="skill-badge">JavaScript</span>
               <span class="skill-badge">SQL</span>
             </div>
@@ -1264,7 +1498,7 @@
               Databases &amp; Caching
             </div>
             <div class="skill-badge-cloud">
-              <span class="skill-badge">PostgreSQL</span>
+              <span class="skill-badge">PostgreSQL (Supabase)</span>
               <span class="skill-badge">Redis</span>
               <span class="skill-badge">ArangoDB</span>
               <span class="skill-badge">Query Optimization</span>
@@ -1275,47 +1509,63 @@
           <div class="skill-block">
             <div class="skill-block-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              DevOps &amp; Asynchronous Tools
+              Tools &amp; DevOps
             </div>
             <div class="skill-badge-cloud">
               <span class="skill-badge">Docker</span>
               <span class="skill-badge">Docker Compose</span>
+              <span class="skill-badge">GitHub Actions (CI/CD)</span>
+              <span class="skill-badge">Pytest</span>
               <span class="skill-badge">Celery</span>
               <span class="skill-badge">Celery Beat</span>
-              <span class="skill-badge">Git &amp; GitHub</span>
-              <span class="skill-badge">Postman</span>
+              <span class="skill-badge">Git</span>
               <span class="skill-badge">Linux</span>
-              <span class="skill-badge">UV Package Manager</span>
+              <span class="skill-badge">UV</span>
             </div>
           </div>
 
           <div class="skill-block">
             <div class="skill-block-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-              APIs, Auth &amp; Web Protocols
+              APIs &amp; Auth
             </div>
             <div class="skill-badge-cloud">
               <span class="skill-badge">RESTful APIs</span>
-              <span class="skill-badge">API Integration</span>
-              <span class="skill-badge">JWT Authentication</span>
+              <span class="skill-badge">Gmail API</span>
+              <span class="skill-badge">JWT</span>
               <span class="skill-badge">Google OAuth 2.0</span>
-              <span class="skill-badge">SMTP Email</span>
+              <span class="skill-badge">HTTP Basic Auth</span>
+              <span class="skill-badge">SMTP</span>
               <span class="skill-badge">SMS API</span>
               <span class="skill-badge">Razorpay Gateway</span>
-              <span class="skill-badge">HTML5 / CSS3</span>
             </div>
           </div>
 
           <div class="skill-block">
             <div class="skill-block-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.36 2.06 6.24 5 7.42V20a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.58c2.94-1.18 5-4.06 5-7.42a8 8 0 0 0-8-8z"></path></svg>
-              AI &amp; Emerging Systems
+              AI Technologies
             </div>
             <div class="skill-badge-cloud">
-              <span class="skill-badge">RAG (Retrieval-Augmented Gen)</span>
-              <span class="skill-badge">Knowledge Graphs (KGraph)</span>
+              <span class="skill-badge">Pydantic AI</span>
+              <span class="skill-badge">LangGraph</span>
+              <span class="skill-badge">Google Gemini</span>
+              <span class="skill-badge">RAG</span>
+              <span class="skill-badge">Knowledge Graphs</span>
+              <span class="skill-badge">pydantic-evals</span>
               <span class="skill-badge">Anthropic Claude API</span>
-              <span class="skill-badge">Tool Calling &amp; Function Agents</span>
+            </div>
+          </div>
+
+          <div class="skill-block">
+            <div class="skill-block-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              Core CS Concepts
+            </div>
+            <div class="skill-badge-cloud">
+              <span class="skill-badge">Object-Oriented Programming (OOP)</span>
+              <span class="skill-badge">Data Structures &amp; Algorithms (DSA)</span>
+              <span class="skill-badge">SDLC</span>
             </div>
           </div>
         </div>
@@ -1343,7 +1593,7 @@
           <span class="badge-pill">Get In Touch</span>
           <h2 class="section-headline" style="margin-top: 6px;">Let's Build Something Together</h2>
           <p class="section-subtext" style="max-width: 580px; margin: 0 auto;">
-            I am actively interviewing for <strong>Python / Django Developer</strong> roles (open to Pune and Remote). Feel free to reach out directly:
+            I am actively interviewing for <strong>Python Backend &amp; AI Systems Developer</strong> roles (open to Pune and Remote). Feel free to reach out directly:
           </p>
 
           <div class="contact-buttons-wrap">
