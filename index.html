@@ -723,10 +723,10 @@
 
     .project-highlights {
       list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px 18px;
-      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
     .project-highlights li {
@@ -747,34 +747,6 @@
 
     .project-highlights strong {
       color: var(--text-main);
-    }
-
-    .arch-flow-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-code);
-      font-size: 0.75rem;
-      color: var(--text-main);
-    }
-
-    .arch-node {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-weight: 600;
-    }
-
-    .arch-arrow {
-      color: var(--primary);
-      font-weight: 700;
     }
 
     .project-header-row {
@@ -1313,57 +1285,44 @@
         <p class="section-subtext">Production-grade web backends, async message queues, and AI-powered conversational tools.</p>
 
         <div class="projects-grid">
-          <!-- AI Customer Support (Featured) -->
+          <!-- AI Customer Support System (Featured) -->
           <div class="project-card featured-project">
             <div>
               <div class="project-header-row">
-                <h3 class="project-card-title">AI Customer Support (ai-customer-support)</h3>
-                <span class="featured-badge">Featured • Live Deployment</span>
+                <h3 class="project-card-title">AI Customer Support System</h3>
+                <a href="https://ai-customer-support-7r7r.onrender.com" target="_blank" rel="noopener noreferrer" class="featured-badge">Live Deployment ↗</a>
               </div>
               <p class="project-card-desc">
-                Automated email customer support system for <strong>Harbor &amp; Pine</strong> (an Amazon home and outdoor storefront). Polls a <strong>Gmail</strong> inbox via <strong>OAuth 2.0</strong>, triages and drafts grounded replies using a two-stage <strong>Pydantic AI</strong> pipeline powered by <strong>Google Gemini</strong> and a <strong>PostgreSQL (Supabase)</strong> knowledge base, enforces deterministic Python business and escalation rules, and provides a <strong>React + FastAPI</strong> operations dashboard.
+                Automated email support platform for <strong>Harbor &amp; Pine</strong>, an Amazon home and outdoor storefront. It reads customer emails from Gmail, classifies them, drafts replies grounded in a knowledge base, and escalates anything risky to a human.
               </p>
-
-              <div class="arch-flow-bar" aria-label="AI Customer Support Architecture">
-                <span class="arch-node">Gmail Inbox</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">Poller &amp; Guards</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">PostgreSQL (Supabase)</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">1. Classifier</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">2. Support Agent + KB Tools</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">3. Python Rules</span>
-                <span class="arch-arrow">→</span>
-                <span class="arch-node">Reply / Escalate / Ignore</span>
-              </div>
 
               <ul class="project-highlights">
                 <li>
-                  <strong>Gmail Polling &amp; Guards:</strong> Polls <code>in:inbox -label:ai-processed</code> (up to <code>MAX_ATTEMPTS = 3</code>) and skips self-sent, <code>noreply@</code>, <code>List-Unsubscribe</code>, promotions, and <code>Auto-Submitted</code>/<code>Precedence</code> bulk mail (<code>app/guards.py</code>).
+                  Built a two-stage AI pipeline with <strong>Pydantic AI</strong> and <strong>Gemini</strong>: a classifier triages each email by category and language, and a support agent drafts replies using knowledge base lookup tools.
                 </li>
                 <li>
-                  <strong>Two-Stage AI &amp; Rules Engine:</strong> Classifier triages categories (paddle-boards, shelving, returns-and-warranty, shipping, other) &amp; language; Support Agent queries KB tools (<code>list_sections</code>, <code>get_section</code>); Python rules (<code>app/ai/decide.py</code>, <code>app/ai/rules.py</code>) handle deterministic product resolutions or escalate attachments, action promises, and low KB coverage with <code>needs-human</code>.
+                  Added a deterministic <strong>Python</strong> rules layer that automatically escalates emails with attachments, action promises, or low knowledge base coverage, so the AI cannot make unsafe commitments.
                 </li>
                 <li>
-                  <strong>Operations Dashboard:</strong> HTTP Basic Auth–protected <strong>React + Vite + TypeScript + Tailwind CSS</strong> UI served by <strong>FastAPI</strong> with Events, Tickets (full thread history), manual inbox poll triggers, and live Knowledge Base editing.
+                  Integrated <strong>Gmail</strong> through <strong>OAuth 2.0</strong> with polling guards that filter out bulk mail, promotions, auto-replies, and self-sent messages, plus retry limits for reliability.
                 </li>
                 <li>
-                  <strong>Testing, Evals &amp; CI/CD:</strong> 42-test <strong>Pytest</strong> suite and <strong>pydantic-evals</strong> golden dataset gate with <strong>GitHub Actions</strong> (<code>ruff</code>, ESLint, <code>tsc</code>, multi-stage Docker &amp; Compose, <code>/health</code> smoke tests, <strong>GHCR</strong> publishing, <strong>Render</strong> deploy hook, and Dependabot).
+                  Developed a secured <strong>React</strong>, <strong>TypeScript</strong>, and <strong>Tailwind</strong> operations dashboard served by <strong>FastAPI</strong>, with ticket history, manual inbox polling, and live knowledge base editing.
+                </li>
+                <li>
+                  Set up quality and delivery checks: a <strong>42-test Pytest suite</strong>, golden-dataset AI evaluations (<strong>pydantic-evals</strong>), and a <strong>CI/CD pipeline</strong> with linting, type checks, Docker builds, health checks, and automated deploys.
                 </li>
               </ul>
             </div>
             <div>
               <div class="project-tag-wrap">
+                <span class="tech-pill">Python</span>
                 <span class="tech-pill">FastAPI</span>
                 <span class="tech-pill">Pydantic AI</span>
                 <span class="tech-pill">Google Gemini</span>
                 <span class="tech-pill">PostgreSQL (Supabase)</span>
-                <span class="tech-pill">React + TypeScript</span>
-                <span class="tech-pill">Tailwind CSS</span>
-                <span class="tech-pill">Gmail API</span>
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">TypeScript</span>
                 <span class="tech-pill">Docker</span>
                 <span class="tech-pill">GitHub Actions</span>
               </div>
