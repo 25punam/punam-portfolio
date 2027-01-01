@@ -674,23 +674,73 @@
       color: var(--text-main);
     }
 
-    /* ── Projects Grid ── */
+    /* ── Projects Grid & Bento Showcase ── */
+    .project-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill-btn:hover {
+      border-color: var(--border-focus);
+      color: var(--primary);
+      background: var(--bg-highlight);
+    }
+
+    .filter-pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
     .project-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 24px;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #e2e8f0, #cbd5e1);
+      transition: background 0.2s ease;
     }
 
     .project-card:hover {
@@ -699,34 +749,164 @@
       border-color: var(--border-focus);
     }
 
+    .project-card:hover::before {
+      background: linear-gradient(90deg, #2563eb, #6366f1);
+    }
+
     .project-card.featured-project {
       grid-column: 1 / -1;
       border-color: #bfdbfe;
-      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 120px);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 150px);
     }
 
-    .featured-badge {
+    .project-card.featured-project::before {
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #6366f1);
+    }
+
+    .project-card.compact-wide-project {
+      grid-column: 1 / -1;
+    }
+
+    .project-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .project-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-highlight);
+      border: 1px solid #bfdbfe;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .project-eyebrow {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: #047857;
       background: var(--green-light);
       border: 1px solid #a7f3d0;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
+    }
+
+    .live-status-pill .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .repo-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .featured-body-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .featured-side-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-light);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .pillar-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .pillar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .pillar-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .compact-wide-inner {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: center;
     }
 
     .project-highlights {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .project-highlights li {
@@ -749,16 +929,10 @@
       color: var(--text-main);
     }
 
-    .project-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px;
-    }
-
     .project-card-title {
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.2px;
       color: var(--text-main);
     }
 
@@ -766,15 +940,14 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 18px;
-      flex-grow: 1;
+      margin-bottom: 14px;
     }
 
     .project-tag-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tech-pill {
@@ -783,13 +956,14 @@
       color: var(--primary);
       background: var(--primary-subtle);
       border: 1px solid #bfdbfe;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
     .project-actions-row {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
       padding-top: 14px;
       border-top: 1px solid var(--border-color);
     }
@@ -800,17 +974,32 @@
       gap: 6px;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-color);
       background: #ffffff;
       color: var(--text-main);
+      transition: all 0.18s ease;
     }
 
     .btn-project:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary);
+      color: var(--primary) !important;
+    }
+
+    .btn-project-primary {
       background: var(--primary);
       color: #ffffff !important;
       border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-project-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff !important;
+      transform: translateY(-1px);
     }
 
     /* ── Skills & Services ── */
@@ -937,6 +1126,11 @@
       .main-viewport {
         margin-left: 0;
         padding: 30px 20px 60px 20px;
+      }
+      .projects-grid,
+      .featured-body-grid,
+      .compact-wide-inner {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1282,38 +1476,83 @@
       <section id="projects" class="content-section">
         <span class="badge-pill">Portfolio</span>
         <h2 class="section-headline">Featured Engineering Projects</h2>
-        <p class="section-subtext">Production-grade web backends, async message queues, and AI-powered conversational tools.</p>
+        <p class="section-subtext">Production-deployed AI automation platforms, high-throughput search APIs, and full-stack web applications.</p>
+
+        <!-- Category Filter Bar -->
+        <div class="project-filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill-btn active" data-filter="all">All Projects (4)</button>
+          <button type="button" class="filter-pill-btn" data-filter="ai">AI &amp; Agents</button>
+          <button type="button" class="filter-pill-btn" data-filter="backend">Backend &amp; APIs</button>
+          <button type="button" class="filter-pill-btn" data-filter="live">Live Deployed (3)</button>
+        </div>
 
         <div class="projects-grid">
-          <!-- AI Customer Support System (Featured) -->
-          <div class="project-card featured-project">
+          <!-- 1. AI Customer Support System (Featured Bento Hero Card) -->
+          <div class="project-card featured-project" data-categories="ai backend live">
             <div>
-              <div class="project-header-row">
-                <h3 class="project-card-title">AI Customer Support System</h3>
-                <a href="https://ai-customer-support-7r7r.onrender.com/" target="_blank" rel="noopener noreferrer" class="featured-badge">Live Deployment ↗</a>
+              <div class="project-top-meta">
+                <div class="project-title-group">
+                  <div class="project-icon-box" aria-hidden="true">🤖</div>
+                  <div>
+                    <div class="project-eyebrow">Featured • AI Support Automation</div>
+                    <h3 class="project-card-title">AI Customer Support System</h3>
+                  </div>
+                </div>
+                <a href="https://ai-customer-support-7r7r.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-status-pill">
+                  <span class="live-dot"></span>
+                  Live on Render ↗
+                </a>
               </div>
-              <p class="project-card-desc">
-                Automated email support platform for <strong>Harbor &amp; Pine</strong>, an Amazon home and outdoor storefront. It reads customer emails from Gmail, classifies them, drafts replies grounded in a knowledge base, and escalates anything risky to a human.
-              </p>
 
-              <ul class="project-highlights">
-                <li>
-                  Built a two-stage AI pipeline with <strong>Pydantic AI</strong> and <strong>Gemini</strong>: a classifier triages each email by category and language, and a support agent drafts replies using knowledge base lookup tools.
-                </li>
-                <li>
-                  Added a deterministic <strong>Python</strong> rules layer that automatically escalates emails with attachments, action promises, or low knowledge base coverage, so the AI cannot make unsafe commitments.
-                </li>
-                <li>
-                  Integrated <strong>Gmail</strong> through <strong>OAuth 2.0</strong> with polling guards that filter out bulk mail, promotions, auto-replies, and self-sent messages, plus retry limits for reliability.
-                </li>
-                <li>
-                  Developed a secured <strong>React</strong>, <strong>TypeScript</strong>, and <strong>Tailwind</strong> operations dashboard served by <strong>FastAPI</strong>, with ticket history, manual inbox polling, and live knowledge base editing.
-                </li>
-                <li>
-                  Set up quality and delivery checks: a <strong>42-test Pytest suite</strong>, golden-dataset AI evaluations (<strong>pydantic-evals</strong>), and a <strong>CI/CD pipeline</strong> with linting, type checks, Docker builds, health checks, and automated deploys.
-                </li>
-              </ul>
+              <div class="featured-body-grid">
+                <div>
+                  <p class="project-card-desc">
+                    Automated email support platform for <strong>Harbor &amp; Pine</strong>, an Amazon home and outdoor storefront. It reads customer emails from Gmail, classifies them, drafts replies grounded in a knowledge base, and escalates anything risky to a human.
+                  </p>
+
+                  <ul class="project-highlights" style="margin-bottom: 0;">
+                    <li>
+                      Built a two-stage AI pipeline with <strong>Pydantic AI</strong> and <strong>Gemini</strong>: a classifier triages each email by category and language, and a support agent drafts replies using knowledge base lookup tools.
+                    </li>
+                    <li>
+                      Added a deterministic <strong>Python</strong> rules layer that automatically escalates emails with attachments, action promises, or low knowledge base coverage, so the AI cannot make unsafe commitments.
+                    </li>
+                    <li>
+                      Integrated <strong>Gmail</strong> through <strong>OAuth 2.0</strong> with polling guards that filter out bulk mail, promotions, auto-replies, and self-sent messages, plus retry limits for reliability.
+                    </li>
+                    <li>
+                      Developed a secured <strong>React</strong>, <strong>TypeScript</strong>, and <strong>Tailwind</strong> operations dashboard served by <strong>FastAPI</strong>, with ticket history, manual inbox polling, and live knowledge base editing.
+                    </li>
+                    <li>
+                      Set up quality and delivery checks: a <strong>42-test Pytest suite</strong>, golden-dataset AI evaluations (<strong>pydantic-evals</strong>), and a <strong>CI/CD pipeline</strong> with linting, type checks, Docker builds, health checks, and automated deploys.
+                    </li>
+                  </ul>
+                </div>
+
+                <aside class="featured-side-panel" aria-label="System architecture highlights">
+                  <div class="panel-label">Engineering Highlights</div>
+                  <div class="pillar-grid">
+                    <div class="pillar-item">
+                      <div class="pillar-title">Two-Stage Decision Engine</div>
+                      <div class="pillar-sub">LLM triage + tool-calling knowledge base lookup via Pydantic AI &amp; Gemini.</div>
+                    </div>
+                    <div class="pillar-item">
+                      <div class="pillar-title">Deterministic Guardrails</div>
+                      <div class="pillar-sub">Python policy rules block unsafe refunds, loops, bulk mail, and missing-context replies.</div>
+                    </div>
+                    <div class="pillar-item">
+                      <div class="pillar-title">Operations Dashboard</div>
+                      <div class="pillar-sub">HTTP Basic Auth React + FastAPI console for threads, polls, and live KB editing.</div>
+                    </div>
+                    <div class="pillar-item">
+                      <div class="pillar-title">Tested &amp; Automated CI/CD</div>
+                      <div class="pillar-sub">42 Pytest tests, pydantic-evals, Docker Compose, GHCR &amp; Render auto-deploy.</div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
             </div>
+
             <div>
               <div class="project-tag-wrap">
                 <span class="tech-pill">Python</span>
@@ -1327,7 +1566,7 @@
                 <span class="tech-pill">GitHub Actions</span>
               </div>
               <div class="project-actions-row">
-                <a href="https://ai-customer-support-7r7r.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                <a href="https://ai-customer-support-7r7r.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-primary">
                   Live Demo ↗
                 </a>
                 <a href="https://github.com/25punam/ai-customer-support" target="_blank" rel="noopener noreferrer" class="btn-project">
@@ -1340,15 +1579,35 @@
             </div>
           </div>
 
-          <!-- Movie Search API (CineVault) -->
-          <div class="project-card">
+          <!-- 2. CineVault — Movie Search API -->
+          <div class="project-card" data-categories="backend live">
             <div>
-              <div class="project-header-row">
-                <h3 class="project-card-title">CineVault — Movie Search API</h3>
+              <div class="project-top-meta">
+                <div class="project-title-group">
+                  <div class="project-icon-box" aria-hidden="true">🎬</div>
+                  <div>
+                    <div class="project-eyebrow">Full-Stack Search • 306K+ Records</div>
+                    <h3 class="project-card-title">CineVault — Movie Search API</h3>
+                  </div>
+                </div>
+                <a href="https://movie-api-1-69j6.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-status-pill">
+                  <span class="live-dot"></span>
+                  Live ↗
+                </a>
               </div>
+
               <p class="project-card-desc">
-                Full-stack movie discovery platform built with <strong>Django REST Framework</strong>, <strong>PostgreSQL</strong>, and <strong>React</strong>, serving <strong>306,000+ TMDB records</strong> via a multi-parameter search API with <strong>composite indexing</strong>, keyword search, multi-value filtering (genre, language, rating, year), flexible sorting, pagination, and debounced UI modals for sub-second queries. Engineered a resumable <strong>Celery, Celery Beat &amp; Redis</strong> pipeline to sync TMDB API data with rate limiting, checkpoint recovery, and live job status APIs, containerized with <strong>Docker &amp; Gunicorn</strong>.
+                Full-stack movie discovery platform built with <strong>Django REST Framework</strong>, <strong>PostgreSQL</strong>, and <strong>React</strong> for sub-second querying across <strong>306,000+ TMDB records</strong>.
               </p>
+
+              <ul class="project-highlights">
+                <li>
+                  <strong>High-Speed Search API:</strong> Composite indexing, keyword search, multi-value filtering (genre, language, rating, year), flexible sorting, pagination, and debounced React modals.
+                </li>
+                <li>
+                  <strong>Resumable Async Ingestion:</strong> Celery, Celery Beat &amp; Redis pipeline syncing TMDB data with rate limiting, checkpoint recovery, and live job status APIs in Docker &amp; Gunicorn.
+                </li>
+              </ul>
             </div>
             <div>
               <div class="project-tag-wrap">
@@ -1362,7 +1621,7 @@
                 <span class="tech-pill">Gunicorn</span>
               </div>
               <div class="project-actions-row">
-                <a href="https://movie-api-1-69j6.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                <a href="https://movie-api-1-69j6.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-primary">
                   Live Demo ↗
                 </a>
                 <a href="https://github.com/25punam/Movie-API" target="_blank" rel="noopener noreferrer" class="btn-project">
@@ -1375,15 +1634,35 @@
             </div>
           </div>
 
-          <!-- E-Commerce Platform -->
-          <div class="project-card">
+          <!-- 3. E-Commerce Platform -->
+          <div class="project-card" data-categories="backend live">
             <div>
-              <div class="project-header-row">
-                <h3 class="project-card-title">E-Commerce Platform</h3>
+              <div class="project-top-meta">
+                <div class="project-title-group">
+                  <div class="project-icon-box" aria-hidden="true">🛒</div>
+                  <div>
+                    <div class="project-eyebrow">Commerce &amp; Webhooks • Django ORM</div>
+                    <h3 class="project-card-title">E-Commerce Platform</h3>
+                  </div>
+                </div>
+                <a href="https://ecommerce-809t.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-status-pill">
+                  <span class="live-dot"></span>
+                  Live ↗
+                </a>
               </div>
+
               <p class="project-card-desc">
-                Modular e-commerce platform built using <strong>Django ORM</strong> featuring cart management, checkout flow, and order tracking. Integrated <strong>Razorpay</strong> for secure online payments with webhook-based order verification and automated confirmations.
+                Modular full-stack e-commerce web application engineered with <strong>Django ORM</strong> and secure <strong>Razorpay</strong> online payment orchestration.
               </p>
+
+              <ul class="project-highlights">
+                <li>
+                  <strong>Modular Storefront Architecture:</strong> End-to-end product catalog, cart management, customer checkout flow, and full order lifecycle tracking.
+                </li>
+                <li>
+                  <strong>Verified Payments &amp; Webhooks:</strong> Integrated Razorpay checkout with cryptographic signature verification, webhook-based order confirmation, and status updates.
+                </li>
+              </ul>
             </div>
             <div>
               <div class="project-tag-wrap">
@@ -1394,37 +1673,53 @@
                 <span class="tech-pill">Bootstrap</span>
               </div>
               <div class="project-actions-row">
-                <a href="https://ecommerce-809t.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                <a href="https://ecommerce-809t.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-primary">
                   Live Demo ↗
                 </a>
                 <a href="https://github.com/25punam/ecommerce" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
                   GitHub
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- AI Agent Platform -->
-          <div class="project-card">
-            <div>
-              <div class="project-header-row">
-                <h3 class="project-card-title">AI Agent Platform</h3>
+          <!-- 4. AI Agent Platform (Full-width Compact Card) -->
+          <div class="project-card compact-wide-project" data-categories="ai backend">
+            <div class="compact-wide-inner">
+              <div>
+                <div class="project-top-meta" style="margin-bottom: 10px;">
+                  <div class="project-title-group">
+                    <div class="project-icon-box" aria-hidden="true">⚡</div>
+                    <div>
+                      <div class="project-eyebrow">Tool-Calling Agent • Django &amp; Claude</div>
+                      <h3 class="project-card-title">AI Agent Platform</h3>
+                    </div>
+                  </div>
+                  <span class="repo-status-pill">Open Source</span>
+                </div>
+                <p class="project-card-desc" style="margin-bottom: 0;">
+                  Autonomous conversational assistant powered by <strong>Django &amp; Anthropic Claude API</strong> with structured <strong>tool calling</strong>. Translates natural language requests into safe database queries and actions over e-commerce records while preserving continuous session history.
+                </p>
               </div>
-              <p class="project-card-desc">
-                Autonomous conversational assistant powered by <strong>Django &amp; Anthropic Claude API</strong> with <strong>tool calling</strong> capabilities. Automatically parses natural language requests to inspect and manipulate e-commerce database records, maintaining continuous session history.
-              </p>
-            </div>
-            <div>
-              <div class="project-tag-wrap">
-                <span class="tech-pill">Django</span>
-                <span class="tech-pill">Python</span>
-                <span class="tech-pill">Claude API</span>
-                <span class="tech-pill">Function Calling</span>
-              </div>
-              <div class="project-actions-row">
-                <a href="https://github.com/25punam/ai-agent-platform.git" target="_blank" rel="noopener noreferrer" class="btn-project">
-                  Source Code
-                </a>
+
+              <div>
+                <div class="project-tag-wrap" style="margin-bottom: 14px;">
+                  <span class="tech-pill">Django</span>
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">Claude API</span>
+                  <span class="tech-pill">Function Calling</span>
+                </div>
+                <div class="project-actions-row">
+                  <a href="https://github.com/25punam/ai-agent-platform.git" target="_blank" rel="noopener noreferrer" class="btn-project">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    Source Code
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1603,24 +1898,41 @@
       });
     });
 
-    // Simple live search filter for projects and skills
+    // Combined live search & category filter for projects and skills
     const filterInput = document.getElementById('filterInput');
-    if (filterInput) {
-      filterInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        const projectCards = document.querySelectorAll('.project-card');
-        const skillBlocks = document.querySelectorAll('.skill-block');
+    const categoryButtons = document.querySelectorAll('.filter-pill-btn');
+    let activeCategory = 'all';
 
-        projectCards.forEach(card => {
-          const text = card.textContent.toLowerCase();
-          card.style.display = text.includes(query) ? 'flex' : 'none';
-        });
+    function applyProjectFilters() {
+      const query = filterInput ? filterInput.value.toLowerCase().trim() : '';
+      const projectCards = document.querySelectorAll('.project-card');
+      const skillBlocks = document.querySelectorAll('.skill-block');
 
-        skillBlocks.forEach(block => {
-          const text = block.textContent.toLowerCase();
-          block.style.display = text.includes(query) ? 'block' : 'none';
-        });
+      projectCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const cats = (card.getAttribute('data-categories') || '').split(' ');
+        const matchesCategory = activeCategory === 'all' || cats.includes(activeCategory);
+        const matchesQuery = text.includes(query);
+        card.style.display = (matchesCategory && matchesQuery) ? 'flex' : 'none';
       });
+
+      skillBlocks.forEach(block => {
+        const text = block.textContent.toLowerCase();
+        block.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-filter') || 'all';
+        applyProjectFilters();
+      });
+    });
+
+    if (filterInput) {
+      filterInput.addEventListener('input', applyProjectFilters);
     }
 
     // Active state highlighting on scroll
